@@ -1,0 +1,25 @@
+.{
+    .name = .lab1,
+    .version = "0.0.1",
+    .minimum_zig_version = "0.15.1",
+    .paths = .{
+        "src",
+        "build.zig",
+        "build.zig.zon",
+    },
+    .fingerprint = 0x1fb43fafe115bab8,
+    .dependencies = .{
+        .zigglgen = .{
+            .url = "git+https://github.com/castholm/zigglgen.git#b624cc7d2e984f61c63a83a3d0ad6c686782f961",
+            .hash = "zigglgen-0.4.0-bmyqLV6PLwAt0VCiGVgz6kZ448zaiTix2Z8MXEEuN4Vi",
+        },
+        .mach_glfw = .{
+            .url = "git+https://github.com/AshishBhattarai/mach-glfw#aa019fb26abe89c141a90f6f3501ff3eae417c3b",
+            .hash = "mach_glfw-0.2.0-dJFhSMQrBQCq5iiCzNeTWQOB9BhmidRe5ZsOS0KIT1WA",
+        },
+        .zlm = .{
+            .url = "git+https://github.com/ziglibs/zlm#35ab7df57cfb5392a11486f6e4b03a82f849a118",
+            .hash = "zlm-0.1.0-LoZ6yDawAADMopilIe9MDzer0UqmruCy_PuhNv4OMc7c",
+        },
+    },
+}
