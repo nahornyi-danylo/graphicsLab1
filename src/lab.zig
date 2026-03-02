@@ -10,9 +10,12 @@ const window = @import("window.zig");
 const vsSource = @embedFile("vertexShader.glsl");
 const fsSource = @embedFile("fragmentShader.glsl");
 
-var triangleInstance: objectInterface = undefined;
-var quadInstance: objectInterface = undefined;
-var triangleFanInstance: objectInterface = undefined;
+var triangleInstance = triangle{};
+var quadInstance = quad{};
+var triangleFanInstance = triangleFan{};
+var triangleObject = &triangleInstance.int;
+var quadObject = &quadInstance.int;
+var triangleFanObject = &triangleFanInstance.int;
 
 const states = enum {
     triangle,
@@ -41,34 +44,30 @@ pub fn init() !void {
 
     const modelLoc = gl.GetUniformLocation(shaderProgram, "model");
 
-    triangleInstance = triangle.getInterface();
-    quadInstance = quad.getInterface();
-    triangleFanInstance = triangleFan.getInterface();
-
-    triangleInstance.init(modelLoc);
-    quadInstance.init(modelLoc);
-    triangleFanInstance.init(modelLoc);
+    triangleObject.init(modelLoc);
+    quadObject.init(modelLoc);
+    triangleFanObject.init(modelLoc);
 }
 
 pub fn update() void {
     switch (currentState) {
-        .triangle => triangleInstance.update(),
-        .quad => quadInstance.update(),
-        .triangle_fan => triangleFanInstance.update(),
+        .triangle => triangleObject.update(),
+        .quad => quadObject.update(),
+        .triangle_fan => triangleFanObject.update(),
     }
 }
 
 pub fn draw() void {
     switch (currentState) {
-        .triangle => triangleInstance.draw(),
-        .quad => quadInstance.draw(),
-        .triangle_fan => triangleFanInstance.draw(),
+        .triangle => triangleObject.draw(),
+        .quad => quadObject.draw(),
+        .triangle_fan => triangleFanObject.draw(),
     }
 }
 
 pub fn deinit() void {
-    triangleInstance.deinit();
-    quadInstance.deinit();
-    triangleFanInstance.deinit();
+    triangleObject.deinit();
+    quadObject.deinit();
+    triangleFanObject.deinit();
     gl.DeleteProgram(shaderProgram);
 }

@@ -1,7 +1,7 @@
 const zlm = @import("zlm").as(f32);
 const gl = @import("gl");
 
-vtable: Vtable,
+vtable: *const Vtable,
 
 pos: zlm.Vec2 = zlm.vec2(0.0, 0.0),
 scale: zlm.Vec2 = zlm.vec2(1.0, 1.0),
